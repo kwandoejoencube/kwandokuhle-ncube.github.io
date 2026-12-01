@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Kwandokuhle Ncube</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@600;700;800&display=swap">
+<style>
+/* Layout: intro hero with rotating greeting and skip button, a quick-links row, two drifting role bands,
+   a "Currently" strip, one featured update, three numbered rooms, a say-hello box and a footer with link columns.
+   Color: near-black with the Zimbabwean flag's green, gold and red as the three room colors.
+   Type: Syne for display, DM Sans for text. */
+:root {
+  --bg: #0a0c0f;
+  --surface: #13171c;
+  --surface-2: #1a2027;
+  --fg: #f1efe8;
+  --muted: #9ba2aa;
+  --rule: #29303a;
+  --c-tech: #2fbf71;
+  --c-biz: #f2c230;
+  --c-hire: #ef5a47;
+  --on-color: #0a0c0f;
+  --font-display: "Syne", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f5f3ec; --surface: #ffffff; --surface-2: #ebe8dd; --fg: #14171a; --muted: #5b6168; --rule: #d8d4c6;
+    --c-tech: #12804a; --c-biz: #a97c00; --c-hire: #c93a28; --on-color: #ffffff;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f5f3ec; --surface: #ffffff; --surface-2: #ebe8dd; --fg: #14171a; --muted: #5b6168; --rule: #d8d4c6;
+  --c-tech: #12804a; --c-biz: #a97c00; --c-hire: #c93a28; --on-color: #ffffff;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.6; overflow-x: hidden; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--c-biz); outline-offset: 3px; }
+.wrap { max-width: 1080px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+#bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+header.hero, nav.quick, .bands, .tapnote, main, .finale, footer { position: relative; z-index: 1; }
+.eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+
+/* top bar */
+.hero { position: relative; overflow: hidden; margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 18px); padding-bottom: 44px; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.hero .wrap { position: relative; z-index: 1; }
+.bar { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px 20px; }
+.brand { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; letter-spacing: -.02em; }
+.side { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 3px; gap: 2px; align-items: center; }
+.side span { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 0 10px 0 12px; }
+.side button { background: transparent; border: 0; border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 700; }
+.side button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+
+.welcome { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.3rem, 4.6vw, 2.4rem); margin: 52px 0 0; display: flex; align-items: center; gap: 12px; animation: rise .8s ease both; }
+.welcome::before { content: ""; width: 34px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--c-tech) 0 33.3%, var(--c-biz) 33.3% 66.6%, var(--c-hire) 66.6% 100%); flex: none; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.name { font-size: min(10.4vw, 9.4rem); font-weight: 800; letter-spacing: -.035em; margin-top: 10px; animation: rise .9s .15s ease both; }
+.name span { display: block; }
+.name span + span { color: transparent; -webkit-text-stroke: 2px var(--fg); }
+.greet { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.3rem, 4.2vw, 2.3rem); margin-top: 30px; display: flex; flex-wrap: wrap; gap: 0 .35em; align-items: baseline; }
+.greet .rot { color: var(--c-biz); }
+.greet .tail { color: var(--muted); }
+.scroll { margin-top: 34px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+.scroll::before { content: ""; width: 1px; height: 34px; background: var(--muted); }
+
+/* quick access */
+.quick { border-block: 1px solid var(--rule); }
+.quick .wrap { display: flex; flex-wrap: wrap; gap: 8px 10px; padding-block: 14px; align-items: center; }
+.quick .eyebrow { margin-right: 6px; }
+.quick a, .quick button { background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 15px; font-size: 14.5px; text-decoration: none; }
+.quick a:hover, .quick button:hover { border-color: var(--fg); }
+
+/* drifting bands */
+.bands { overflow: hidden; padding-block: 18px 8px; display: grid; gap: 10px; cursor: pointer; }
+.track { display: flex; width: max-content; animation: drift 40s linear infinite; }
+.track.rev { animation-direction: reverse; animation-duration: 50s; }
+.bands.paused .track { animation-play-state: paused; }
+.track span { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 4.4vw, 2.8rem); padding-right: 1.4rem; white-space: nowrap; }
+.track span::after { content: "\2726"; margin-left: 1.4rem; color: var(--c-hire); font-size: .55em; vertical-align: middle; }
+.track.rev span { color: transparent; -webkit-text-stroke: 1.2px var(--muted); }
+.tapnote { text-align: center; font-size: 13px; color: var(--muted); padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+@keyframes drift { to { transform: translateX(-50%); } }
+
+/* sections */
+.sec { padding-block: 64px 8px; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+.head h2 { font-size: clamp(1.9rem, 5vw, 3rem); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 22px; min-width: 0; }
+.card .k { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+.card h3 { font-size: 1.35rem; margin: 10px 0 8px; }
+.card p { color: var(--muted); font-size: 16px; }
+.card h3 a { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--rule); }
+.card h3 a:hover { text-decoration-color: currentColor; }
+.card:nth-child(1) .k { color: var(--c-tech); }
+.card:nth-child(2) .k { color: var(--c-biz); }
+.card:nth-child(3) .k { color: var(--c-hire); }
+
+.feature { display: grid; grid-template-columns: 1.1fr 1fr; background: var(--surface); border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; }
+.feature .txt { padding: clamp(22px, 4vw, 40px); display: flex; flex-direction: column; gap: 14px; justify-content: center; min-width: 0; }
+.feature h3 { font-size: clamp(1.6rem, 4vw, 2.5rem); }
+.feature p { color: var(--muted); max-width: 46ch; }
+.feature .art { background: var(--surface-2); min-height: 240px; display: grid; place-items: center; }
+.feature .art svg, .art-sm svg { width: 100%; height: 100%; display: block; }
+.cta { align-self: flex-start; background: var(--fg); color: var(--bg); border: 0; border-radius: 999px; padding: 11px 22px; font-weight: 700; text-decoration: none; display: inline-block; }
+@media (max-width: 720px) { .feature { grid-template-columns: 1fr; } .feature .art { min-height: 200px; order: -1; } }
+
+/* rooms */
+.picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.tilt { transform-style: preserve-3d; will-change: transform; }
+.pick { text-align: left; background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 0; overflow: hidden; display: flex; flex-direction: column; transition: transform .2s ease, border-color .2s ease; }
+.pick:hover { transform: translateY(-4px); }
+.pick .art-sm { height: 150px; background: var(--surface-2); }
+.pick .body { padding: 18px 20px 20px; display: grid; gap: 4px; }
+.pick .n { font-family: var(--font-display); font-weight: 800; font-size: 2.6rem; line-height: 1; }
+.pick .t { font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; }
+.pick .s { color: var(--muted); font-size: 15px; }
+.pick .go { margin-top: 10px; font-weight: 700; font-size: 15px; }
+.pick[data-room="tech"] .n, .pick[data-room="tech"] .go { color: var(--c-tech); }
+.pick[data-room="business"] .n, .pick[data-room="business"] .go { color: var(--c-biz); }
+.pick[data-room="hire"] .n, .pick[data-room="hire"] .go { color: var(--c-hire); }
+.pick[aria-pressed="true"] { border-color: var(--fg); }
+
+.panel { margin-top: 44px; border-top: 4px solid var(--accent); padding-top: 32px; scroll-margin-top: 20px; }
+.panel[data-room="tech"] { --accent: var(--c-tech); }
+.panel[data-room="business"] { --accent: var(--c-biz); }
+.panel[data-room="hire"] { --accent: var(--c-hire); }
+.panel h2 { font-size: clamp(1.9rem, 5.5vw, 3.2rem); max-width: 18ch; }
+.panel .intro { color: var(--muted); max-width: 58ch; margin-top: 16px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px; margin-top: 40px; }
+.grid2 > div { min-width: 0; }
+.panel h3 { font-size: 1.1rem; color: var(--accent); margin-bottom: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.chips li { border: 1px solid var(--rule); background: var(--surface); padding: 6px 14px; border-radius: 999px; font-size: 15px; }
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.list li:last-child { border-bottom: 0; }
+.job { padding: 20px 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 120px 1fr; gap: 6px 24px; }
+.job:first-of-type { margin-top: 36px; }
+.job .when { color: var(--muted); font-size: 15px; }
+.job h3 { color: var(--fg); font-size: 1.25rem; margin-bottom: 2px; }
+.job .org { color: var(--muted); margin-bottom: 8px; }
+.job ul { margin: 0; padding-left: 18px; }
+.job li { margin-bottom: 4px; }
+.job > div { min-width: 0; }
+@media (max-width: 600px) { .job { grid-template-columns: 1fr; } }
+
+/* say hello */
+.hello { background: var(--surface); border: 1px solid var(--rule); border-radius: 18px; padding: clamp(22px, 4vw, 40px); margin-top: 72px; }
+.hello h2 { font-size: clamp(1.7rem, 4.5vw, 2.6rem); }
+.hello p.sub { color: var(--muted); margin-top: 10px; max-width: 52ch; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; }
+.mail { text-decoration: none; display: inline-block; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.1rem, 4.2vw, 1.7rem); background: var(--bg); border: 1px solid var(--rule); border-radius: 12px; padding: 13px 18px; overflow-wrap: anywhere; }
+.mail:hover { border-color: var(--c-hire); color: var(--c-hire); }
+.copy { background: var(--c-hire); color: var(--on-color); border: 0; border-radius: 12px; padding: 15px 22px; font-weight: 700; }
+.copy:hover { filter: brightness(1.1); }
+.ghost { border: 1px solid var(--fg); border-radius: 12px; padding: 14px 20px; font-weight: 700; text-decoration: none; display: inline-block; }
+.ghost:hover { background: var(--fg); color: var(--bg); }
+.wa { background: #25d366; color: #06210f; border-radius: 12px; padding: 15px 22px; font-weight: 700; text-decoration: none; display: inline-block; }
+.wa:hover { filter: brightness(1.08); }
+.bring { font-size: 1.05rem; margin: 30px 0 12px; color: var(--c-hire); }
+.hello .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.hello .chips li { border: 1px solid var(--rule); background: var(--bg); padding: 6px 14px; border-radius: 999px; font-size: 15px; }
+.fine { color: var(--muted); font-size: 15px; margin-top: 14px; }
+
+.meet { padding-top: 72px; }
+.portrait { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: clamp(20px, 5vw, 56px); align-items: center; background: var(--surface); border: 1px solid var(--rule); border-radius: 20px; padding: clamp(16px, 3vw, 28px); }
+.portrait .ph { position: relative; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; background: var(--surface-2); }
+.portrait .ph img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; filter: grayscale(.85) contrast(1.05); transition: filter .5s ease, transform .6s ease; }
+.portrait:hover .ph img { filter: none; transform: scale(1.04); }
+.portrait .ph::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: linear-gradient(90deg, var(--c-tech) 0 33.3%, var(--c-biz) 33.3% 66.6%, var(--c-hire) 66.6% 100%); }
+.portrait .cap { min-width: 0; display: grid; gap: 14px; align-content: center; }
+.portrait .cap h3 { font-size: clamp(1.8rem, 5vw, 3.2rem); line-height: 1.05; }
+.portrait .cap p { color: var(--muted); max-width: 40ch; }
+.portrait .cap .cta { margin-top: 6px; }
+@media (max-width: 700px) { .portrait { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .portrait .ph img { transition: none; } }
+.finale { position: relative; height: 280px; margin-top: 72px; overflow: hidden; border-top: 1px solid var(--rule); }
+#gl2 { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.thanks { position: absolute; z-index: 1; left: max(16px, env(safe-area-inset-left, 0px)); bottom: 22px; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 6vw, 3.4rem); letter-spacing: -.02em; margin: 0; pointer-events: none; }
+footer { border-top: 1px solid var(--rule); margin-top: 0; padding-block: 40px 36px; color: var(--muted); font-size: 15px; }
+.fcols { display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); gap: 32px 64px; }
+.fcols h4 { font-family: var(--font-display); color: var(--fg); margin: 0 0 10px; font-size: 1rem; }
+.fcols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.fcols a, .fcols button { background: none; border: 0; padding: 0; font-size: 15px; color: var(--muted); text-decoration: none; text-align: left; }
+.fcols a:hover, .fcols button:hover { color: var(--fg); text-decoration: underline; }
+.fcols > div { min-width: 0; }
+.copyr { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 14px; }
+@media (max-width: 600px) { .fcols { grid-template-columns: 1fr 1fr; gap: 32px 24px; } }
+
+body.calm .track { animation: none; }
+@media (prefers-reduced-motion: reduce) { .track, .welcome, .name { animation: none; } .pick { transition: none; } html { scroll-behavior: auto; } }
+</style>
+
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="hero" id="top">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="bar">
+      <div class="side" role="group" aria-label="Choose a side">
+        <span>Side</span>
+        <button type="button" data-side="tech" aria-pressed="true">Tech</button>
+        <button type="button" data-side="business" aria-pressed="false">Business</button>
+      </div>
+    </div>
+    <p class="welcome">Welcome to my portfolio</p>
+    <h1 class="name"><span>Kwandokuhle</span><span>Ncube</span></h1>
+    <p class="greet"><span class="rot" id="rot">Hello</span><span>I am a computing student</span><span class="tail">who wants to work in IT and admin.</span></p>
+    <p class="scroll">Scroll</p>
+  </div>
+</header>
+
+<nav class="quick" aria-label="Quick access">
+  <div class="wrap">
+    <span class="eyebrow">Jump to</span>
+    <button type="button" data-go="tech">Tech</button>
+    <button type="button" data-go="business">Business</button>
+    <button type="button" data-go="hire">Hire me</button>
+    <a href="https://wa.me/qr/UNQGZPZ2GEKZD1" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://www.linkedin.com/in/kwandokuhle-ncube-09b42b145" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="Kwandokuhle-Ncube-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+  </div>
+</nav>
+
+<div class="bands" id="bands" aria-label="Things I am">
+  <div class="track" id="t1"></div>
+  <div class="track rev" id="t2"></div>
+</div>
+<p class="tapnote" id="tapnote">Tap the bands to pause them</p>
+
+<main>
+  <section class="sec" id="currently">
+    <div class="wrap">
+      <div class="head"><h2>Currently</h2><span class="eyebrow">Updated December 2026</span></div>
+      <div class="cards">
+        <article class="card tilt"><p class="k">Studying</p><h3><a href="#tech" data-go="tech">BSc Computing with Business</a></h3><p>Second year at ZCAS University. Programming, databases, operating systems, accounting and management.</p></article>
+        <article class="card tilt"><p class="k">Learning</p><h3><a href="#business" data-go="business">How real teams work</a></h3><p>Moving from coursework to the workplace: supporting users, fixing problems and keeping systems running.</p></article>
+        <article class="card tilt"><p class="k">Looking for</p><h3><a href="#hire" data-go="hire">An IT or admin internship</a></h3><p>Starting as soon as a team will have me. I learn fast and I turn up on time.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="latest">
+    <div class="wrap">
+      <div class="head"><h2>Latest</h2><span class="eyebrow">December 2026</span></div>
+      <article class="feature">
+        <div class="txt">
+          <p class="eyebrow">Update</p>
+          <h3>Open to IT and admin internships</h3>
+          <p>I am applying for IT and admin internships and industrial attachments this season. If your team needs a hand with user support, databases, office administration or digital platforms, I would like to hear from you.</p>
+          <a class="cta" href="#hire" data-go="hire">See how to reach me</a>
+        </div>
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 300 240" preserveAspectRatio="xMidYMid slice">
+            <rect width="300" height="240" fill="none"/>
+            <circle cx="95" cy="120" r="78" fill="var(--c-tech)"/>
+            <circle cx="170" cy="120" r="78" fill="var(--c-biz)" style="mix-blend-mode:multiply" opacity=".92"/>
+            <circle cx="132" cy="168" r="64" fill="var(--c-hire)" opacity=".9"/>
+          </svg>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="rooms">
+    <div class="wrap">
+      <div class="head"><h2>Three rooms</h2><span class="eyebrow">Pick one to step inside</span></div>
+      <div class="picker">
+        <button class="pick tilt" type="button" data-room="tech" aria-pressed="true">
+          <div class="art-sm" aria-hidden="true"><svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="var(--c-tech)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M88 45 L52 75 L88 105"/><path d="M152 45 L188 75 L152 105"/></g><path d="M130 38 L110 112" stroke="var(--fg)" stroke-width="8" stroke-linecap="round"/></svg></div>
+          <div class="body"><span class="n">01</span><span class="t">Tech</span><span class="s">What I study and can do</span><span class="go">Enter room &rarr;</span></div>
+        </button>
+        <button class="pick tilt" type="button" data-room="business" aria-pressed="false">
+          <div class="art-sm" aria-hidden="true"><svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice"><g fill="var(--c-biz)"><rect x="48" y="86" width="28" height="44" rx="3"/><rect x="88" y="62" width="28" height="68" rx="3"/><rect x="128" y="42" width="28" height="88" rx="3"/><rect x="168" y="20" width="28" height="110" rx="3"/></g><path d="M40 134 H204" stroke="var(--fg)" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <div class="body"><span class="n">02</span><span class="t">Business</span><span class="s">Where I have worked</span><span class="go">Enter room &rarr;</span></div>
+        </button>
+        <button class="pick tilt" type="button" data-room="hire">
+          <div class="art-sm" aria-hidden="true"><svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice"><circle cx="120" cy="75" r="62" fill="none" stroke="var(--c-hire)" stroke-width="10"/><circle cx="120" cy="75" r="38" fill="none" stroke="var(--fg)" stroke-width="8"/><circle cx="120" cy="75" r="14" fill="var(--c-hire)"/></svg></div>
+          <div class="body"><span class="n">03</span><span class="t">Hire me</span><span class="s">What I bring and how to reach me</span><span class="go">Enter room &rarr;</span></div>
+        </button>
+      </div>
+
+      <div class="panel" id="p-tech" data-room="tech">
+        <h2>Code, data and the machines behind them</h2>
+        <p class="intro">My degree is built on the basics, and I want to practise them on real systems.</p>
+        <div class="grid2">
+          <div>
+            <h3>My course covers</h3>
+            <ul class="chips"><li>Programming fundamentals</li><li>Object-oriented programming</li><li>Web development</li><li>Databases</li><li>Operating systems</li><li>IT ethics</li></ul>
+          </div>
+          <div>
+            <h3>What I can do</h3>
+            <ul class="list"><li>Web development and programming basics</li><li>Database queries</li><li>Microsoft Office: Word, Excel, PowerPoint</li><li>Basic ICT troubleshooting</li><li>Social media and digital platforms</li></ul>
+          </div>
+          <div>
+            <h3>Where I studied</h3>
+            <ul class="list">
+              <li><strong>BSc Computing with Business</strong><br>ZCAS University. In progress, year 2.</li>
+              <li><strong>Ordinary Level</strong><br>ZIMSEC, Mtshabezi Secondary School, 2021.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="p-business" data-room="business" hidden>
+        <h2>Numbers, people and getting things done</h2>
+        <p class="intro">I study accounting, economics and management next to computing, and I have worked with teams, deadlines and the public.</p>
+        <div class="job">
+          <div class="when">2 years</div>
+          <div><h3>Social Media Account Manager</h3><p class="org">Riverdale Academy Senior School</p>
+            <ul><li>Ran the school's official social media accounts and improved engagement with parents, students and the community.</li><li>Made content, monitored activity and replied to enquiries on time.</li><li>Built my IT, organisational and communication skills while studying.</li></ul></div>
+        </div>
+        <div class="job">
+          <div class="when">6 months</div>
+          <div><h3>Participant, SEEK Program</h3><p class="org">Mennonite Central Committee, Cambodia</p>
+            <ul><li>Completed an international program in leadership, community service and peace-building.</li><li>Worked with people from different countries on humanitarian and development projects.</li><li>Learned to adapt and communicate across cultures.</li></ul></div>
+        </div>
+        <div class="job">
+          <div class="when">Volunteer</div>
+          <div><h3>Volunteer</h3><p class="org">Brethren in Christ Compassionate and Development Services</p>
+            <ul><li>Sorted, packed and organised donated clothing for people in need.</li><li>Worked in a team to deadlines, paying close attention to detail.</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="hello">
+    <div class="hello">
+      <p class="eyebrow">Say hello</p>
+      <h2>Have a place for me on your team?</h2>
+      <p class="sub">Send me an email or message me on WhatsApp. I reply as soon as I can.</p>
+      <div class="row">
+        <a class="mail" href="mailto:kwandoejoencube@gmail.com">kwandoejoencube@gmail.com</a>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <a class="wa" href="https://wa.me/qr/UNQGZPZ2GEKZD1" target="_blank" rel="noopener">Message me on WhatsApp</a>
+        <a class="ghost" href="https://www.linkedin.com/in/kwandokuhle-ncube-09b42b145" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="ghost" href="Kwandokuhle-Ncube-CV.pdf" target="_blank" rel="noopener">Open my CV (PDF)</a>
+      </div>
+      <h3 class="bring">What I bring</h3>
+      <ul class="chips"><li>Discipline and punctuality</li><li>Clear communication</li><li>Problem-solving and attention to detail</li><li>A positive attitude</li></ul>
+      <h3 class="bring">Also good to know</h3>
+      <ul class="chips"><li>Class 4 driver's licence</li><li>English and Ndebele</li><li>Microsoft Office: Word, Excel, PowerPoint</li></ul>
+      <p class="fine">The CV opens in a new tab. Save it from there. References and documents are available on request.</p>
+    </div>
+  </section>
+</main>
+
+<section class="finale">
+  <canvas id="gl2" aria-hidden="true"></canvas>
+  <p class="thanks">Thanks for visiting.</p>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><h4>Rooms</h4><ul><li><button type="button" data-go="tech">Tech</button></li><li><button type="button" data-go="business">Business</button></li><li><button type="button" data-go="hire">Hire me</button></li></ul></div>
+      <div><h4>Elsewhere</h4><ul><li><a href="https://wa.me/qr/UNQGZPZ2GEKZD1" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.linkedin.com/in/kwandokuhle-ncube-09b42b145" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="Kwandokuhle-Ncube-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></li></ul></div>
+    </div>
+    <p class="copyr">&copy; 2026 Kwandokuhle Ncube. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var roles = ['Computing student', 'Social media manager', 'Community volunteer', 'Problem solver', 'Web developer in training', 'Fast learner', 'Future IT support', 'Team player'];
+  [['t1', roles], ['t2', roles.slice().reverse()]].forEach(function (p) {
+    var el = document.getElementById(p[0]);
+    var html = p[1].map(function (r) { return '<span>' + r + '</span>'; }).join('');
+    el.innerHTML = html + html.replace(/<span>/g, '<span aria-hidden="true">');
+  });
+
+  var bands = document.getElementById('bands'), note = document.getElementById('tapnote');
+  bands.addEventListener('click', function () {
+    var p = bands.classList.toggle('paused');
+    note.textContent = p ? 'Tap the bands to start them again' : 'Tap the bands to pause them';
+  });
+
+  var greets = ['Hello', 'Sawubona', 'Hi there', 'Welcome'];
+  var rot = document.getElementById('rot'), gi = 0;
+  rot.textContent = 'Hello,';
+  if (!reduce) { setInterval(function () { gi = (gi + 1) % greets.length; rot.textContent = greets[gi] + ','; }, 1800); }
+
+  var rooms = ['tech', 'business'];
+  var sideBtns = Array.prototype.slice.call(document.querySelectorAll('[data-side]'));
+  var picks = Array.prototype.slice.call(document.querySelectorAll('.pick[aria-pressed]'));
+  var behavior = reduce ? 'auto' : 'smooth';
+  function show(room) {
+    rooms.forEach(function (r) { document.getElementById('p-' + r).hidden = r !== room; });
+    picks.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.room === room ? 'true' : 'false'); });
+    sideBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.side === room ? 'true' : 'false'); });
+    try { history.replaceState(null, '', '#' + room); } catch (e) {}
+  }
+  function goto(room) {
+    if (room === 'hire') {
+      document.getElementById('hello').scrollIntoView({ behavior: behavior, block: 'start' });
+      return;
+    }
+    show(room);
+    document.getElementById('p-' + room).scrollIntoView({ behavior: behavior, block: 'start' });
+  }
+  document.querySelectorAll('.pick').forEach(function (b) { b.addEventListener('click', function () { goto(b.dataset.room); }); });
+  document.querySelectorAll('[data-go]').forEach(function (b) {
+    b.addEventListener('click', function (e) { e.preventDefault(); goto(b.dataset.go); });
+  });
+  sideBtns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.side); }); });
+  var h = (location.hash || '').replace('#', '');
+  if (h === 'business' || h === 'tech') show(h);
+
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* card tilt */
+  if (!reduce) {
+    document.querySelectorAll('.tilt').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transition = 'transform .08s ease-out';
+        el.style.transform = 'perspective(800px) rotateX(' + (-y * 9).toFixed(2) + 'deg) rotateY(' + (x * 11).toFixed(2) + 'deg) translateY(-4px)';
+      });
+      el.addEventListener('pointerleave', function () {
+        el.style.transition = 'transform .35s ease';
+        el.style.transform = '';
+      });
+    });
+  }
+
+  /* hero scene */
+  if (!window.THREE) return;
+  var canvas = document.getElementById('gl'), hero = document.getElementById('top');
+  var renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }); }
+  catch (e) { canvas.style.display = 'none'; return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  var scene = new THREE.Scene();
+  var cam = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  cam.position.z = 9;
+  var mats = {};
+  function col(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#ffffff'; }
+  function mat(key, cssVar, opts) {
+    var m = new THREE.MeshBasicMaterial(Object.assign({ color: col(cssVar), transparent: true }, opts));
+    mats[key] = { m: m, v: cssVar }; return m;
+  }
+  var group = new THREE.Group(); scene.add(group);
+
+  var ico = new THREE.Mesh(new THREE.IcosahedronGeometry(2, 1), mat('ico', '--c-tech', { wireframe: true, opacity: 0.9 }));
+  group.add(ico);
+  var core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.9, 0), mat('core', '--c-tech', { opacity: 0.28 }));
+  group.add(core);
+  var knot = new THREE.Mesh(new THREE.TorusKnotGeometry(0.8, 0.26, 110, 12), mat('knot', '--c-biz', { wireframe: true, opacity: 0.9 }));
+  knot.position.set(2.6, -1.9, 1);
+  group.add(knot);
+  var octa = new THREE.Mesh(new THREE.OctahedronGeometry(0.75), mat('octa', '--c-hire', { opacity: 0.85 }));
+  octa.position.set(-2.7, -1.7, 0.6);
+  group.add(octa);
+  var ring = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.025, 8, 120), mat('ring', '--fg', { opacity: 0.5 }));
+  ring.rotation.x = 1.15;
+  group.add(ring);
+
+  var pts = new Float32Array(150 * 3);
+  for (var i = 0; i < 150; i++) {
+    var rad = 4 + Math.random() * 4, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+    pts[i * 3] = rad * Math.sin(ph) * Math.cos(th); pts[i * 3 + 1] = rad * Math.sin(ph) * Math.sin(th); pts[i * 3 + 2] = rad * Math.cos(ph);
+  }
+  var pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pts, 3));
+  var pm = new THREE.PointsMaterial({ color: col('--fg'), size: 0.06, transparent: true, opacity: 0.6 });
+  mats.pts = { m: pm, v: '--fg' };
+  var cloud = new THREE.Points(pg, pm); scene.add(cloud);
+
+  function recolor() { Object.keys(mats).forEach(function (k) { mats[k].m.color.set(col(mats[k].v)); }); }
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: light)');
+    if (mq.addEventListener) mq.addEventListener('change', recolor);
+  }
+
+  function resize() {
+    var w = hero.clientWidth, h = hero.clientHeight;
+    renderer.setSize(w, h, false);
+    cam.aspect = w / h; cam.updateProjectionMatrix();
+    var wide = w > 760;
+    group.position.set(wide ? 3.4 : 0.9, wide ? 0.2 : -2.2, 0);
+    group.scale.setScalar(wide ? 1 : 0.62);
+    if (reduce || !running) draw();
+  }
+  function draw() { renderer.render(scene, cam); }
+
+  var mx = 0, my = 0, running = false, raf = 0;
+  if (!reduce) {
+    window.addEventListener('pointermove', function (e) {
+      mx = (e.clientX / window.innerWidth - 0.5) * 2; my = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+  }
+  function frame() {
+    if (!running) return;
+    ico.rotation.x += 0.0035; ico.rotation.y += 0.005;
+    core.rotation.x -= 0.006; core.rotation.y -= 0.004;
+    knot.rotation.x += 0.012; knot.rotation.y += 0.008;
+    octa.rotation.y += 0.015; octa.rotation.x += 0.006;
+    ring.rotation.z += 0.004;
+    cloud.rotation.y += 0.0008;
+    group.rotation.y += (mx * 0.5 - group.rotation.y) * 0.05;
+    group.rotation.x += (my * 0.3 - group.rotation.x) * 0.05;
+    draw();
+    raf = requestAnimationFrame(frame);
+  }
+  function setRunning(on) {
+    if (reduce) { draw(); return; }
+    if (on && !running) { running = true; raf = requestAnimationFrame(frame); }
+    if (!on) { running = false; cancelAnimationFrame(raf); }
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(hero); else window.addEventListener('resize', resize);
+  resize();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { setRunning(en[0].isIntersecting); }).observe(hero);
+  } else { setRunning(true); }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) setRunning(false); else setRunning(true); });
+})();
+</script>
+<script>
+(function () {
+  if (!window.THREE) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var box = document.querySelector('.finale'), canvas = document.getElementById('gl2');
+  var renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }); }
+  catch (e) { canvas.style.display = 'none'; return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  var scene = new THREE.Scene();
+  var cam = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+  cam.position.set(0, 3.4, 9); cam.lookAt(0, 0, 0);
+  function col(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#ffffff'; }
+  var COLS = 72, ROWS = 18, n = COLS * ROWS;
+  var pos = new Float32Array(n * 3), colors = new Float32Array(n * 3);
+  var geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  function paint() {
+    var cs = [new THREE.Color(col('--c-tech')), new THREE.Color(col('--c-biz')), new THREE.Color(col('--c-hire'))];
+    for (var i = 0; i < COLS; i++) {
+      var c = cs[Math.min(2, Math.floor(i / COLS * 3))];
+      for (var j = 0; j < ROWS; j++) { var k = (i * ROWS + j) * 3; colors[k] = c.r; colors[k + 1] = c.g; colors[k + 2] = c.b; }
+    }
+    geo.attributes.color.needsUpdate = true;
+  }
+  paint();
+  var mat = new THREE.PointsMaterial({ size: 0.11, vertexColors: true, transparent: true, opacity: 0.95 });
+  var pts = new THREE.Points(geo, mat); scene.add(pts);
+  if (window.matchMedia) { var mq = matchMedia('(prefers-color-scheme: light)'); if (mq.addEventListener) mq.addEventListener('change', paint); }
+
+  function update(t) {
+    for (var i = 0; i < COLS; i++) {
+      for (var j = 0; j < ROWS; j++) {
+        var x = (i - COLS / 2) * 0.42, z = (j - ROWS / 2) * 0.5, k = (i * ROWS + j) * 3;
+        pos[k] = x; pos[k + 2] = z;
+        pos[k + 1] = Math.sin(x * 0.55 + t) * 0.55 + Math.cos(z * 0.9 + t * 1.3) * 0.4;
+      }
+    }
+    geo.attributes.position.needsUpdate = true;
+  }
+  function resize() {
+    var w = box.clientWidth, h = box.clientHeight;
+    renderer.setSize(w, h, false);
+    cam.aspect = w / h; cam.fov = w < 600 ? 70 : 50; cam.updateProjectionMatrix();
+    update(0.6); renderer.render(scene, cam);
+  }
+  var running = false, raf = 0, t0 = performance.now();
+  function frame(now) {
+    if (!running) return;
+    update((now - t0) / 1000 * 0.9);
+    pts.rotation.y = Math.sin((now - t0) / 6000) * 0.25;
+    renderer.render(scene, cam);
+    raf = requestAnimationFrame(frame);
+  }
+  function setRunning(on) {
+    if (reduce) return;
+    if (on && !running) { running = true; raf = requestAnimationFrame(frame); }
+    if (!on) { running = false; cancelAnimationFrame(raf); }
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(box); else window.addEventListener('resize', resize);
+  resize();
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { setRunning(en[0].isIntersecting); }).observe(box); else setRunning(true);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) setRunning(false); });
+})();
+</script>
+<script>
+(function () {
+  var c = document.getElementById('bg'), ctx = c.getContext && c.getContext('2d');
+  if (!ctx) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 0, H = 0, dpr = 1, P = [], ripples = [], ptr = { x: -9999, y: -9999 };
+  var palette = [], fg = '#ffffff';
+  function col(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#ffffff'; }
+  function colors() { palette = [col('--c-tech'), col('--c-biz'), col('--c-hire')]; fg = col('--fg'); }
+  function build() {
+    var n = W < 700 ? 46 : 92;
+    P = [];
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * Math.PI * 2, sp = 0.12 + Math.random() * 0.25;
+      P.push({ x: Math.random() * W, y: Math.random() * H, bx: Math.cos(a) * sp, by: Math.sin(a) * sp,
+               vx: 0, vy: 0, r: 1.4 + Math.random() * 2, k: i % 3 });
+      P[i].vx = P[i].bx; P[i].vy = P[i].by;
+    }
+  }
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = W * dpr; c.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    build();
+    if (reduce) draw();
+  }
+  var RANGE = 150, LINK = 120;
+  function step() {
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i];
+      var dx = p.x - ptr.x, dy = p.y - ptr.y, d = Math.sqrt(dx * dx + dy * dy);
+      if (d < RANGE && d > 0.1) { var f = (1 - d / RANGE) * 0.55; p.vx += dx / d * f; p.vy += dy / d * f; }
+      p.vx += (p.bx - p.vx) * 0.03; p.vy += (p.by - p.vy) * 0.03;
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
+      if (p.y < -10) p.y = H + 10; else if (p.y > H + 10) p.y = -10;
+    }
+    for (var r = ripples.length - 1; r >= 0; r--) { ripples[r].t += 1; if (ripples[r].t > 42) ripples.splice(r, 1); }
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 1;
+    for (var i = 0; i < P.length; i++) {
+      var a = P[i];
+      for (var j = i + 1; j < P.length; j++) {
+        var b = P[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+        if (d2 < LINK * LINK) {
+          ctx.globalAlpha = (1 - Math.sqrt(d2) / LINK) * 0.22;
+          ctx.strokeStyle = palette[a.k]; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      var px = a.x - ptr.x, py = a.y - ptr.y, pd = Math.sqrt(px * px + py * py);
+      if (pd < RANGE + 30) {
+        ctx.globalAlpha = (1 - pd / (RANGE + 30)) * 0.5;
+        ctx.strokeStyle = fg; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(ptr.x, ptr.y); ctx.stroke();
+      }
+    }
+    for (var k = 0; k < P.length; k++) {
+      var q = P[k]; ctx.globalAlpha = 0.65; ctx.fillStyle = palette[q.k];
+      ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 6.2832); ctx.fill();
+    }
+    for (var m = 0; m < ripples.length; m++) {
+      var rp = ripples[m], life = rp.t / 42;
+      ctx.globalAlpha = (1 - life) * 0.55; ctx.strokeStyle = palette[m % 3]; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(rp.x, rp.y, 10 + life * 170, 0, 6.2832); ctx.stroke();
+    }
+    ctx.globalAlpha = 1; ctx.lineWidth = 1;
+  }
+  var raf = 0, running = false;
+  function frame() { if (!running) return; step(); draw(); raf = requestAnimationFrame(frame); }
+  function run(on) {
+    if (reduce) return;
+    if (on && !running) { running = true; raf = requestAnimationFrame(frame); }
+    if (!on) { running = false; cancelAnimationFrame(raf); }
+  }
+  function move(x, y) { ptr.x = x; ptr.y = y; }
+  function leave() { ptr.x = -9999; ptr.y = -9999; }
+  function burst(x, y) {
+    ripples.push({ x: x, y: y, t: 0 });
+    for (var i = 0; i < P.length; i++) {
+      var dx = P[i].x - x, dy = P[i].y - y, d = Math.sqrt(dx * dx + dy * dy);
+      if (d < 220 && d > 0.1) { var f = (1 - d / 220) * 6; P[i].vx += dx / d * f; P[i].vy += dy / d * f; }
+    }
+  }
+  colors(); resize();
+  window.addEventListener('resize', resize);
+  if (window.matchMedia) { var mq = matchMedia('(prefers-color-scheme: light)'); if (mq.addEventListener) mq.addEventListener('change', function () { colors(); if (reduce) draw(); }); }
+  if (!reduce) {
+    window.addEventListener('pointermove', function (e) { move(e.clientX, e.clientY); }, { passive: true });
+    window.addEventListener('pointerdown', function (e) { move(e.clientX, e.clientY); burst(e.clientX, e.clientY); }, { passive: true });
+    window.addEventListener('touchmove', function (e) { var t = e.touches[0]; if (t) move(t.clientX, t.clientY); }, { passive: true });
+    window.addEventListener('touchend', leave, { passive: true });
+    window.addEventListener('pointercancel', leave, { passive: true });
+    document.addEventListener('mouseleave', leave);
+    document.addEventListener('visibilitychange', function () { run(!document.hidden); });
+    run(true);
+  }
+})();
+</script>
+</body>
+</html>
